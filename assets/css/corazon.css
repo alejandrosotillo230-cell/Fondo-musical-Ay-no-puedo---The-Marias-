@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    background-image: url("/assets/img/background.gif");
+    background-size: cover;
+    background-position: center;
+}
+
+/* CORAZÓN */
+.corazon {
+    width: 300px;
+    aspect-ratio: 1;
+
+    --rojo-1: #ff8a8a;
+    --rojo-2: #ff1f4a;
+    --rojo-3: #b3001b;
+    --rojo-4: #7a0012;
+    background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 65% 70%, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 55%),
+        radial-gradient(circle at 30% 30%, var(--rojo-1), var(--rojo-2) 55%, var(--rojo-3) 78%, var(--rojo-4));
+
+    clip-path: shape(from 50% 91%,
+            line to 90% 50%,
+            arc to 50% 9% of 1%,
+            arc to 10% 50% of 1%);
+
+    position: absolute;
+    --base-scale: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(var(--base-scale));
+
+    box-shadow:
+        inset 0 0 22px rgba(255, 255, 255, 0.14),
+        inset 0 -26px 36px rgba(0, 0, 0, 0.25),
+        inset 6px 6px 10px rgba(255, 255, 255, 0.06),
+        0 10px 28px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(255, 31, 74, 0.6),
+        0 0 70px rgba(255, 31, 74, 0.4);
+
+    animation: latido 1.3s infinite ease-in-out;
+    transition: transform 0.8s ease, box-shadow 0.8s ease;
+
+    cursor: pointer;
+    z-index: 2;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: inherit;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.corazon::before {
+    background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 62% 18%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 40%);
+    mix-blend-mode: screen;
+    opacity: 0.7;
+}
+
+.corazon::after {
+    background:
+        radial-gradient(circle at 55% 72%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 58%),
+        radial-gradient(circle at 50% 96%, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 40%);
+    opacity: 0.6;
+}
+
+/* cuando se toca */
+.corazon.activo {
+    z-index: 0;
+    --base-scale: 2;
+    animation: none;
+}
+
+.corazon.latido {
+    animation: latido 0.9s ease-in-out 1;
+}
+
+/* latido */
+@keyframes latido {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(var(--base-scale));
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(calc(var(--base-scale) * 1.12));
+    }
+}

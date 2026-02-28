@@ -1,0 +1,93 @@
+#frase-container {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.frase {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #fff;
+
+    opacity: 0;
+    filter: blur(10px);
+
+    text-shadow:
+        0 0 5px currentColor,
+        0 0 15px currentColor,
+        0 0 30px currentColor;
+
+    animation:
+        aparecer 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) forwards,
+        desaparecer 1.6s cubic-bezier(0.4, 0, 0.6, 0.2) forwards 2.6s;
+}
+
+/* animaciones */
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes desaparecer {
+    0% {
+        opacity: 1;
+        filter: blur(0);
+    }
+    60% {
+        opacity: 0.6;
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(14px);
+    }
+}
+
+#mensaje-derecha {
+    z-index: 10;
+    font-size: 2.5rem;
+    filter: blur(12px);
+    transition: opacity 1s ease, filter 1s ease;
+}
+
+#mensaje-derecha.mostrar {
+    z-index: 10;
+    opacity: 1;
+    filter: blur(0);
+    text-shadow:
+        0 0 5px currentColor,
+        0 0 15px currentColor,
+        0 0 30px currentColor;
+}
+
+#mensaje-derecha,
+#mensaje-derecha-overlay {
+    z-index: 10;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    font-family: 'Playfair Display', serif;
+    color: white;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+#mensaje-derecha-overlay {
+    z-index: 10;
+    font-size: 3.3rem;
+    filter: blur(1px);
+    transition: opacity 0.8s ease;
+}
+
+#mensaje-derecha-overlay.mostrar {
+    z-index: 10;
+    opacity: 0.35;
+}

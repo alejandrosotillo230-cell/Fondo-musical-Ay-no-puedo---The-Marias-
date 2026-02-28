@@ -1,0 +1,88 @@
+#particulas {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.burbuja {
+    position: absolute;
+    width: var(--size, 75px);
+    height: var(--size, 75px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(255, 255, 255, 0.75),
+            rgba(120, 190, 255, 0.25) 60%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+        inset -3px -3px 10px rgba(0, 0, 0, 0.1),
+        0 8px 16px rgba(0, 0, 0, 0.08);
+
+    opacity: 0;
+    animation: burbuja-flotar var(--dur, 12s) linear forwards;
+    pointer-events: auto;
+}
+
+.burbuja::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    opacity: 0;
+    transform: scale(0.6);
+}
+
+.burbuja.explotar {
+    animation: burbuja-explotar 320ms ease-out forwards;
+}
+
+.burbuja.explotar::after {
+    animation: burbuja-anillo 320ms ease-out forwards;
+}
+
+@keyframes burbuja-flotar {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.8);
+    }
+    12% {
+        opacity: 0.7;
+        transform: translateY(calc(-0.12 * var(--rise, 800px))) scale(1.08);
+    }
+    25% {
+        opacity: 0.6;
+        transform: translateY(calc(-0.25 * var(--rise, 800px))) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--rise, 800px))) scale(1);
+    }
+}
+
+@keyframes burbuja-explotar {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    35% {
+        opacity: 0.95;
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+}
+
+@keyframes burbuja-anillo {
+    0% {
+        opacity: 0.8;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.2);
+    }
+}
