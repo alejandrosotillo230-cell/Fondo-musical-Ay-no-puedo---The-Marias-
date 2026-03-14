@@ -1,15 +1,33 @@
-### fondo musical (Ay no puedo - The Marias)
+# Fondo musical interactivo
 
-se va a ir acutualizando cuando me acuerde o cuando tenga tiempo, se puede mejorar pero aun soy lvl pollito
+Proyecto estático (Vite) que muestra un fondo animado, burbujas interactivas, un corazón que inicia la canción y un carrusel de frases sincronizadas con la letra.
 
-fondo: https://ar.pinterest.com/pin/859554278860095212/ (no encontre la original que usé)
-muscia: https://www.youtube.com/watch?v=y9NPx6NDA6M
+## Requisitos
+- Node.js 18+ (o 20+ recomendado)
+- npm (incluido con Node)
 
-## cambios importantes antes de ejecutar
+## Ejecución
+```bash
+npm install
+npm run dev     # abre http://localhost:5173
+npm run build   # genera /dist listo para deploy
+npm run preview # sirve la build para validar
+```
 
-antes de ejecutar se debe cambiar el titulo de la pagina web, icono (si gusta) y frases o dedicatorias,
-se encuetran en: <index.html> esta entre comentarios y <frases.js> en la lista "frases"
+## Dónde personalizar
+- Título y metadatos: `index.html` (`<title>` y `<meta name="description">`).
+- Icono: reemplaza `public/img/icon.png` y ajusta `href` si cambias el nombre.
+- Fondo: sustituye `public/img/background.gif` (mismo nombre) o edita `background-image` en `src/styles/corazon.css`.
+- Audio: coloca tu archivo en `public/media/` y cambia el `src` del `<audio>` en `index.html`.
+- Frases al hacer clic: edita el arreglo `frasesDefault` en `src/modules/frases.js`.
+- Letras sincronizadas: ajusta la matriz `secuencia` en `src/modules/derecha.js` (texto, color, duración, efectos).
 
-# como funciona
+## Estructura
+- `src/main.js`: punto de entrada; inicializa partículas, frases y corazón.
+- `src/modules/`: lógica separada por feature (`corazon`, `particulas`, `frases`, `derecha`, `app` para estado compartido).
+- `src/styles/`: estilos de overlay, textos, corazón y partículas.
+- `public/`: activos estáticos sin bundling (imágenes, audio, favicon).
 
-se puede interactuar con el fondo, particulas y el corazon para reproducir la musica
+## Notas
+- Respeta `prefers-reduced-motion`: si el usuario lo tiene activo, no se generan burbujas flotantes.
+- Todo está modularizado para que puedas reutilizar cada pieza en otra página o SPA.

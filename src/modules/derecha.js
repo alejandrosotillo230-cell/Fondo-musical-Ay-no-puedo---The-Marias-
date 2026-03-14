@@ -1,12 +1,15 @@
-const mensajeOverlay = document.getElementById("mensaje-derecha-overlay");
-const mensajeDerecha = document.getElementById("mensaje-derecha");
+let estiloSimbolosInyectado = false;
 
-export function reproducirLetra() {
-    const corazon = document.getElementById("corazon");
-    const particulas = document.getElementById("particulas");
-    const overlay = document.getElementById("overlay");
+export function reproducirLetra({
+    heartEl,
+    particulasEl,
+    overlayEl,
+    mensajeDerechaEl,
+    mensajeOverlayEl
+}) {
+    if (!mensajeDerechaEl || !mensajeOverlayEl) return;
 
-    if (!document.getElementById("fx-simbolos-style")) {
+    if (!estiloSimbolosInyectado) {
         const style = document.createElement("style");
         style.id = "fx-simbolos-style";
         style.textContent = `
@@ -17,6 +20,7 @@ export function reproducirLetra() {
             }
         `;
         document.head.appendChild(style);
+        estiloSimbolosInyectado = true;
     }
 
     let intervaloSimbolos = null;
@@ -26,9 +30,7 @@ export function reproducirLetra() {
             clearInterval(intervaloSimbolos);
             intervaloSimbolos = null;
         }
-        if (particulas) {
-            particulas.style.opacity = "";
-        }
+        if (particulasEl) particulasEl.style.opacity = "";
     };
 
     const crearSimbolo = (simbolos) => {
@@ -49,9 +51,7 @@ export function reproducirLetra() {
 
     const iniciarSimbolos = (simbolos) => {
         detenerSimbolos();
-        if (particulas) {
-            particulas.style.opacity = "0";
-        }
+        if (particulasEl) particulasEl.style.opacity = "0";
         for (let i = 0; i < 8; i += 1) crearSimbolo(simbolos);
         intervaloSimbolos = setInterval(() => {
             crearSimbolo(simbolos);
@@ -60,20 +60,20 @@ export function reproducirLetra() {
     };
 
     const latidoAutomatico = () => {
-        if (!corazon) return;
-        corazon.classList.remove("latido");
-        void corazon.offsetWidth;
-        corazon.classList.add("latido");
+        if (!heartEl) return;
+        heartEl.classList.remove("latido");
+        void heartEl.offsetWidth;
+        heartEl.classList.add("latido");
     };
 
     let nivelVigneta = 0;
 
     const aplicarVigneta = () => {
-        if (!overlay) return;
+        if (!overlayEl) return;
         const start = Math.max(25, 55 - (nivelVigneta * 8));
         const alpha = Math.min(0.92, 0.6 + (nivelVigneta * 0.12));
-        overlay.style.setProperty("--vignette-start", `${start}%`);
-        overlay.style.setProperty("--vignette-end-alpha", String(alpha));
+        overlayEl.style.setProperty("--vignette-start", `${start}%`);
+        overlayEl.style.setProperty("--vignette-end-alpha", String(alpha));
     };
 
     const aumentarVigneta = () => {
@@ -83,9 +83,9 @@ export function reproducirLetra() {
 
     const restaurarVigneta = () => {
         nivelVigneta = 0;
-        if (!overlay) return;
-        overlay.style.setProperty("--vignette-start", "55%");
-        overlay.style.setProperty("--vignette-end-alpha", "0.6");
+        if (!overlayEl) return;
+        overlayEl.style.setProperty("--vignette-start", "55%");
+        overlayEl.style.setProperty("--vignette-end-alpha", "0.6");
     };
 
     const secuencia = [
@@ -114,60 +114,61 @@ export function reproducirLetra() {
 
     let tiempo = 0;
     secuencia.forEach(item => {
-        // TEXTO PRINCIPAL (igual que siempre)
         setTimeout(() => {
             if (item.latido) latidoAutomatico();
             if (item.fxSimbolos) iniciarSimbolos(item.fxSimbolos);
             if (item.vignetaIntensa) aumentarVigneta();
             const colorActual = item.color || "white";
             const usarContorno = Boolean(item.color);
-            mensajeDerecha.style.color = colorActual;
-            mensajeOverlay.style.color = colorActual;
-            mensajeDerecha.style.webkitTextStroke = usarContorno ? "1.2px rgba(255, 255, 255, 0.9)" : "";
-            mensajeOverlay.style.webkitTextStroke = usarContorno ? "1px rgba(255, 255, 255, 0.85)" : "";
-            mensajeDerecha.style.textShadow = usarContorno
+            mensajeDerechaEl.style.color = colorActual;
+            mensajeOverlayEl.style.color = colorActual;
+            mensajeDerechaEl.style.webkitTextStroke = usarContorno ? "1.2px rgba(255, 255, 255, 0.9)" : "";
+            mensajeOverlayEl.style.webkitTextStroke = usarContorno ? "1px rgba(255, 255, 255, 0.85)" : "";
+            mensajeDerechaEl.style.textShadow = usarContorno
                 ? "0 0 3px rgba(255,255,255,0.9), 0 0 10px currentColor, 0 0 24px currentColor"
                 : "";
-            mensajeOverlay.style.textShadow = usarContorno
+            mensajeOverlayEl.style.textShadow = usarContorno
                 ? "0 0 3px rgba(255,255,255,0.85), 0 0 8px currentColor, 0 0 20px currentColor"
                 : "";
-            mensajeDerecha.textContent = item.texto;
-            mensajeDerecha.classList.add("mostrar");
+            mensajeDerechaEl.textContent = item.texto;
+            mensajeDerechaEl.classList.add("mostrar");
         }, tiempo);
+
         setTimeout(() => {
-            mensajeDerecha.classList.remove("mostrar");
-            mensajeDerecha.style.color = "";
-            mensajeOverlay.style.color = "";
-            mensajeDerecha.style.webkitTextStroke = "";
-            mensajeOverlay.style.webkitTextStroke = "";
-            mensajeDerecha.style.textShadow = "";
-            mensajeOverlay.style.textShadow = "";
+            mensajeDerechaEl.classList.remove("mostrar");
+            mensajeDerechaEl.style.color = "";
+            mensajeOverlayEl.style.color = "";
+            mensajeDerechaEl.style.webkitTextStroke = "";
+            mensajeOverlayEl.style.webkitTextStroke = "";
+            mensajeDerechaEl.style.textShadow = "";
+            mensajeOverlayEl.style.textShadow = "";
             if (item.fxSimbolos) detenerSimbolos();
         }, tiempo + item.duracion);
-        // OVERLAY (solo si se indica)
+
         if (item.overlay) {
             const inicioEco = tiempo + (item.duracion - item.overlayDuracion);
             setTimeout(() => {
                 const colorActual = item.color || "white";
-                mensajeOverlay.style.color = colorActual;
-                mensajeOverlay.textContent = item.texto;
-                mensajeOverlay.classList.add("mostrar");
+                mensajeOverlayEl.style.color = colorActual;
+                mensajeOverlayEl.textContent = item.texto;
+                mensajeOverlayEl.classList.add("mostrar");
             }, inicioEco);
             setTimeout(() => {
-                mensajeOverlay.classList.remove("mostrar");
+                mensajeOverlayEl.classList.remove("mostrar");
             }, tiempo + item.duracion);
         }
+
         tiempo += item.duracion + 500;
     });
 
     setTimeout(() => {
         detenerSimbolos();
-        mensajeDerecha.style.color = "";
-        mensajeOverlay.style.color = "";
-        mensajeDerecha.style.webkitTextStroke = "";
-        mensajeOverlay.style.webkitTextStroke = "";
-        mensajeDerecha.style.textShadow = "";
-        mensajeOverlay.style.textShadow = "";
+        mensajeDerechaEl.style.color = "";
+        mensajeOverlayEl.style.color = "";
+        mensajeDerechaEl.style.webkitTextStroke = "";
+        mensajeOverlayEl.style.webkitTextStroke = "";
+        mensajeDerechaEl.style.textShadow = "";
+        mensajeOverlayEl.style.textShadow = "";
         restaurarVigneta();
     }, tiempo + 100);
 }
